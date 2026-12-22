@@ -1,0 +1,39 @@
+[paths]
+input_dir = "inbox"
+output_dir = "minutes"
+database = "data/messages.sqlite3"
+
+[monitor]
+# Replace this example with the exact group names you intend to process.
+groups = ["Example Group"]
+dimensions = ["事件分类", "群聊名场面", "后续与悬念"]
+period_hours = 24
+poll_seconds = 5
+stable_seconds = 3
+
+# Keep per-group nickname mappings local and only add names that are needed.
+[monitor.group_sender_names."Example Group"]
+# "Raw WeChat nickname" = "Display name"
+
+# Optional, verified context only. Avoid unnecessary personal details.
+[monitor.group_member_context."Example Group"]
+# "Display name" = "Brief, relevant context"
+
+[llm]
+provider = "ollama"
+model = "qwen2.5:7b"
+codex_executable = "codex"
+url = "http://127.0.0.1:11434/api/chat"
+timeout_seconds = 180
+allow_remote = false
+
+[native]
+# Local-only values required by scripts/run_period.py. Replace with validated
+# paths on your machine. Do not commit real paths or reader data.
+python = "C:/path/to/chatlog-keeper/.venv/Scripts/python.exe"
+source_root = "C:/path/to/chatlog-keeper"
+data_root = "C:/path/to/wechat-data"
+
+[bridge.group_by_filename]
+# ZIP exports must be mapped explicitly to an exact name in monitor.groups.
+# "example-export.zip" = "Example Group"
